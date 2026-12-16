@@ -1,0 +1,16 @@
+{
+  "title": "Ein Pilot im Einkauf",
+  "kicker": "Papercut · Beispielpräsentation",
+  "theme": "daemmerung",
+  "seed": 27,
+  "slides": [
+    { "type": "title", "title": "Ein Pilot im Einkauf", "subtitle": "Weniger Rückfragen bei wiederkehrenden Bestellungen", "notes": "Dieses fiktive Beispiel zeigt die Folientypen und dient als Vorlage." },
+    { "type": "punkte", "title": "Wie der Pilot beginnt", "points": ["**Startpunkt**: Standardbestellungen auswählen.", "Fehlende Angaben vor der Freigabe sichtbar machen.", "Zwei Wochen lang Rückfragen und Bearbeitungszeit erfassen."], "notes": "Erkläre zuerst den heutigen Ablauf. Frage dann, welche Angaben am häufigsten fehlen." },
+    { "type": "zahlen", "title": "Beispielauswertung", "items": [
+      { "value": "24", "label": "fiktive Testanfragen", "vergleich": "Ein kleiner Satz für den ersten Probelauf." },
+      { "value": "18", "label": "vollständig eingegangen", "vergleich": "Drei von vier Beispielanfragen." }
+    ], "notes": "Alle Werte sind erfunden. Aus diesen Zahlen lässt sich kein ROI ableiten." },
+    { "type": "quiz", "title": "Wann ist eine Anfrage bereit?", "frage": "Was passiert, wenn eine Pflichtangabe fehlt?", "antworten": ["Sofort freigeben", "Vor der Freigabe rückfragen", "Die Angabe schätzen"], "richtig": 1, "erklaerung": "Im Beispiel fragt das Team nach und prüft erneut, bevor es freigibt.", "notes": "Lass die Gruppe zuerst abstimmen. Öffne anschließend die Erläuterung." },
+    { "type": "abschluss", "title": "Nächste Entscheidung", "text": "Testumfang und Verantwortlichkeit vereinbaren.", "notes": "Am Ende zwei Entscheidungen festhalten: Welche Fälle gehören in den Pilot und wer entscheidet bei Ausnahmen?" }
+  ]
+}

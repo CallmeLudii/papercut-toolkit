@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papercut Toolkit · Erik Rusert-Beck</title>
+  <style>
+    :root{color-scheme:light;--paper:#f8f2e9;--ink:#2c2030;--gold:#e8bc78;--line:#d9cbd6;font:16px/1.6 "Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+    *{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:.2em}a:focus-visible{outline:3px solid #a34a8c;outline-offset:4px}
+    nav,header,footer{padding-inline:max(1.2rem,calc((100vw - 1060px)/2))}
+    nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.45rem 1rem;padding-block:1rem;background:#23192e;color:#fff4ea}
+    header{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(3rem,9vw,7.5rem);background:radial-gradient(circle at 75% 26%,#edbb76 0 5%,transparent 5.2%),linear-gradient(155deg,#594575,#332549 65%,#281b37);color:#fff7eb}
+    header::before,header::after{content:"";position:absolute;inset:auto 0 0;height:75%;z-index:-1}
+    header::before{background:#786587;clip-path:polygon(0 63%,14% 55%,29% 78%,46% 54%,63% 68%,77% 29%,87% 48%,100% 30%,100% 100%,0 100%)}
+    header::after{background:#342749;clip-path:polygon(0 68%,12% 58%,30% 74%,47% 60%,62% 78%,78% 53%,90% 63%,100% 48%,100% 100%,0 100%)}
+    h1{font:clamp(3rem,9vw,6.6rem)/.97 Georgia,serif;letter-spacing:-.04em;margin:0 0 1rem}
+    header p{max-width:48ch;font-size:1.13rem}main{max-width:1100px;margin:auto;padding:2.6rem 1.2rem 3.2rem}
+    h2{font:2rem Georgia,serif;margin:0 0 1rem}h3{font:1.55rem Georgia,serif;margin:.1rem 0 .45rem}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+    .card{padding:1.1rem;background:#fffaf4;border:1px solid var(--line);border-top:3px solid #ad794c}
+    .card p{margin:0 0 .9rem}.card a,.button{font-weight:650}
+    .button{display:inline-block;background:var(--gold);color:#27192c;padding:.48rem .7rem;text-decoration:none}
+    footer{border-top:1px solid var(--line);padding-block:1.15rem}
+    @media(max-width:640px){header{background-position:30%}header p{max-width:32ch}}
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio"><a href="https://callmeludii.github.io/automation-showcase/">Erik Rusert-Beck</a><a href="https://github.com/CallmeLudii/papercut-toolkit">GitHub-Repository</a></nav>
+  <header><h1>Papercut Toolkit</h1><p>Interaktive Präsentationen, Dashboards und Papierschnitt-Grafiken. Aus kurzen Eingaben entstehen eigenständige Dateien für den Browser.</p><a class="button" href="#demos">Beispiele ausprobieren</a></header>
+  <main id="demos"><h2>Drei Einstiege</h2><div class="cards">
+    <article class="card"><h3>Präsentation</h3><p>Ein fiktiver Einkaufspilot mit Zahlenkarten, Quiz und Sprechzettel.</p><a href="beispiele/praesentation.html">Präsentation öffnen</a></article>
+    <article class="card"><h3>Dashboard</h3><p>Kennzahlen und Aufgabenliste für denselben Beispielpilot.</p><a href="beispiele/dashboard.html">Dashboard öffnen</a></article>
+    <article class="card"><h3>Papercut-Generator</h3><p>Farbwelt, Bildformat und Seed ändern und die Landschaft als PNG speichern.</p><a href="papercut-generator/papercut-generator.html">Generator öffnen</a></article>
+  </div></main>
+  <footer>Die Beispiele verwenden fiktive Inhalte. <a href="https://github.com/CallmeLudii/papercut-toolkit#lokal-bauen">Anleitung und Vorlagen auf GitHub</a></footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "title": "Pilot-Übersicht",
+  "theme": "nacht",
+  "seed": 18,
+  "tiles": [
+    {
+      "label": "Start", "icon": "home", "kicker": "Fiktiver Workflow-Pilot",
+      "title": "Pilot-Übersicht", "sub": "Vorbereitung und Entscheidungsstand auf einen Blick.",
+      "drawerTitle": "Nächste Aufgaben",
+      "kpis": [{"label": "Testfälle", "value": "24", "trend": [4, 9, 15, 24]}, {"label": "Vollständig", "value": "75%", "trend": [55, 62, 70, 75]}],
+      "items": [{"text": "Testdaten prüfen", "meta": "Vor der Demo"}, {"text": "Termin zum Review setzen", "meta": "Projektleitung"}, "Kriterien für die Freigabe festlegen"]
+    },
+    {
+      "label": "Auswertung", "icon": "chart", "title": "Auswertung", "sub": "Testfälle mit unvollständigen Angaben gezielt prüfen.",
+      "kpis": [{"label": "Offene Klärfälle", "value": "6", "delta": "-2", "trend": [11, 9, 8, 6]}],
+      "items": ["Stichprobe der offenen Vorgänge ansehen", "Rückfragen nach Ursache gruppieren"]
+    },
+    {
+      "label": "Übergabe", "icon": "people", "title": "Übergabe", "sub": "Entscheidungen und Zuständigkeiten dokumentieren.",
+      "items": ["Verantwortliche Rollen festhalten", "Termin für die nächste Prüfung eintragen"]
+    }
+  ]
+}

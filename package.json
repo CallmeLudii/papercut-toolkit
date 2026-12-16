@@ -1,0 +1,11 @@
+{
+  "name": "papercut-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interaktive Präsentationen, Dashboards und Papercut-Landschaften ohne CDN.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "beispiele": "node beispiele/bauen.cjs",
+    "test": "node --test"
+  }
+}

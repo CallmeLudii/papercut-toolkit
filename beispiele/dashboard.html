@@ -1,0 +1,116 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pilot-Übersicht</title><style>:root{--violet:#564B6D;--violet2:#8972AA;--violet3:#725885;--gold:#C9A227;--gold2:#E3D084;--ink:#2a2140;--muted:#6f6488;--paper:rgba(250,247,240,.93)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#120d22;overflow:hidden;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:var(--ink)}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;overflow:hidden;background:radial-gradient(120% 90% at 30% 0%,#2c2147,#120d22)}
+.top{position:absolute;left:0;right:0;top:0;height:132px;padding:0 64px;display:flex;align-items:center;background:linear-gradient(180deg,rgba(247,245,250,.97),rgba(247,245,250,.9) 70%,rgba(247,245,250,0));z-index:5}
+.top .logo{height:80px;width:auto}
+.clock{margin-left:auto;text-align:right;color:var(--violet)}
+.clock b{display:block;font-size:52px;font-weight:650;line-height:1}
+.clock span{font-size:23px;color:var(--muted)}
+.tiles{position:absolute;left:64px;right:64px;top:150px;bottom:190px}
+.tile{position:absolute;inset:0;border-radius:36px;overflow:hidden;opacity:0;visibility:hidden;transform:translateX(60px) scale(.98);transition:all .7s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 80px rgba(10,5,25,.55),inset 0 0 0 2px rgba(227,208,132,.25)}
+.tile.on{opacity:1;visibility:visible;transform:none}
+.tile.before{transform:translateX(-60px) scale(.98)}
+.bg{position:absolute;inset:-4%;background-size:cover;background-position:center;transform:translate(var(--px,0px),var(--py,0px)) scale(1.04);transition:transform .25s ease-out}
+.tile.on .bg{animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{scale:1}to{scale:1.07}}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,9,30,.82) 0%,rgba(14,9,30,.55) 38%,rgba(14,9,30,0) 70%)}
+.pill{position:absolute;left:44px;top:40px;display:flex;gap:14px;align-items:center;padding:14px 26px;border-radius:18px;background:rgba(14,9,30,.55);backdrop-filter:blur(8px);color:#fff;font-size:30px;font-weight:650;border:1.5px solid rgba(255,255,255,.18)}
+.pill svg,.dk svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.body{position:absolute;left:64px;bottom:64px;width:980px;color:#FFF8EA}
+.kick{font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+h1{font-size:108px;line-height:1.02;margin:12px 0 14px;font-weight:600;letter-spacing:-.01em}
+.sub{font-size:36px;opacity:.9;margin-bottom:26px}
+.kpis{display:flex;gap:20px;flex-wrap:wrap}
+.kpi{padding:16px 24px;border-radius:20px;background:rgba(14,9,30,.52);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.14);min-width:230px}
+.kl{display:block;font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+.kv{font-size:46px;font-weight:650}
+.kd{font-size:24px;margin-left:10px;font-weight:650}.kd.up{color:#bfe3a2}.kd.down{color:#f0a8b4}
+.kpi svg{display:block;margin-top:6px}
+.open{position:absolute;right:44px;bottom:44px;font:inherit;font-size:32px;font-weight:700;padding:22px 40px;border-radius:22px;border:0;cursor:pointer;background:linear-gradient(135deg,var(--gold2),#e9c88a);color:#2a2140;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .2s}
+.open:hover{transform:translateY(-3px)}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:760px;background:var(--paper);backdrop-filter:blur(18px);transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.7,.2,1);padding:48px 52px;color:var(--ink);display:flex;flex-direction:column;z-index:3;box-shadow:-20px 0 60px rgba(0,0,0,.35)}
+.tile.open .drawer{transform:none}
+.drawer h3{font-size:46px;margin:0 0 6px;color:var(--violet);font-weight:650}
+.prog{font-size:26px;color:var(--muted);margin-bottom:12px}
+.pbar{height:10px;border-radius:5px;background:rgba(86,75,109,.15);margin-bottom:22px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
+.items{list-style:none;margin:0;padding:0;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.items li{display:flex;gap:18px;align-items:center;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.72);cursor:pointer;font-size:30px;line-height:1.2;box-shadow:inset 0 0 0 1.5px rgba(86,75,109,.15);transition:transform .15s}
+.items li:hover{transform:translateX(5px)}
+.items li::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--violet2)}
+.items li.done::before{background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold));border-color:var(--gold)}
+.items li.done span{text-decoration:line-through;opacity:.55}
+.items small{display:block;font-size:22px;color:var(--muted)}
+.close{position:absolute;right:26px;top:18px;font:inherit;font-size:48px;border:0;background:none;color:var(--violet);cursor:pointer;line-height:1}
+.dock{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:14px;padding:16px 22px;border-radius:34px;background:rgba(14,9,30,.72);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(227,208,132,.28)}
+.dk{position:relative;display:flex;align-items:center;gap:14px;padding:16px 28px;border-radius:22px;border:0;background:transparent;color:#e8e0f5;font:inherit;font-size:28px;font-weight:600;cursor:pointer;transition:all .25s}
+.dk:hover{background:rgba(255,255,255,.1)}
+.dk.on{background:linear-gradient(135deg,var(--gold2),#e9c88a);color:#2a2140}
+.badge{position:absolute;right:-6px;top:-12px;min-width:32px;height:32px;padding:0 8px;border-radius:16px;background:var(--gold);color:#221836;font-size:20px;font-weight:800;display:grid;place-items:center}
+.hint{position:fixed;right:18px;bottom:10px;color:rgba(255,255,255,.55);font:600 14px "Segoe UI",sans-serif}
+.boot .tile{transition:none!important}
+/* Schichtlandschaft für den Build ohne gerendertes Hintergrundbild. */
+.bg:not([style]){background:radial-gradient(circle at 75% 26%,#f0bf79 0 5%,transparent 5.2%),linear-gradient(164deg,#51406d,#232041 56%,#211831)}
+.bg:not([style])::before,.bg:not([style])::after{content:"";position:absolute;inset:auto 0 0;height:74%}
+.bg:not([style])::before{background:#69587f;clip-path:polygon(0 58%,13% 48%,30% 66%,46% 41%,64% 58%,79% 23%,90% 39%,100% 28%,100% 100%,0 100%)}
+.bg:not([style])::after{background:#302446;clip-path:polygon(0 69%,16% 57%,31% 74%,47% 60%,58% 80%,76% 57%,87% 68%,100% 52%,100% 100%,0 100%)}
+button:focus-visible{outline:3px solid #ffd58a;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.items li{padding:0}
+.items .task{width:100%;padding:.55em .65em;text-align:left;color:inherit;background:transparent;border:0;font:inherit;cursor:pointer}
+.items .task small{display:block}
+.items .task:focus-visible{outline-offset:-3px}
+</style></head><body><div class="stage"><header class="top"><div class="clock"><b id="time"></b><span id="date"></span></div></header><main class="tiles"><section class="tile"><div class="bg"></div><div class="scrim"></div><div class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg>Start</div><div class="body"><div class="kick">Fiktiver Workflow-Pilot</div><h1>Pilot-Übersicht</h1><div class="sub">Vorbereitung und Entscheidungsstand auf einen Blick.</div><div class="kpis"><div class="kpi"><span class="kl">Testfälle</span><span class="kv">24</span><svg width="150" height="38" viewBox="0 0 150 38" aria-label="Verlauf"><polyline points="0.0,34.0 50.0,26.5 100.0,17.5 150.0,4.0" fill="none" stroke="#E3D084" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="kpi"><span class="kl">Vollständig</span><span class="kv">75%</span><svg width="150" height="38" viewBox="0 0 150 38" aria-label="Verlauf"><polyline points="0.0,34.0 50.0,23.5 100.0,11.5 150.0,4.0" fill="none" stroke="#E3D084" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div><button class="open">Liste öffnen →</button><aside class="drawer"><button class="close" aria-label="Schließen">×</button><h2>Nächste Aufgaben</h2><div class="prog" aria-live="polite"></div><div class="pbar"><i></i></div><ul class="items"><li><button type="button" class="task" aria-pressed="false"><span>Testdaten prüfen</span><small>Vor der Demo</small></button></li><li><button type="button" class="task" aria-pressed="false"><span>Termin zum Review setzen</span><small>Projektleitung</small></button></li><li><button type="button" class="task" aria-pressed="false"><span>Kriterien für die Freigabe festlegen</span></button></li></ul></aside></section><section class="tile"><div class="bg"></div><div class="scrim"></div><div class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16l4-5 4 3 5-8"/></svg>Auswertung</div><div class="body"><div class="kick"></div><h1>Auswertung</h1><div class="sub">Testfälle mit unvollständigen Angaben gezielt prüfen.</div><div class="kpis"><div class="kpi"><span class="kl">Offene Klärfälle</span><span class="kv">6</span><span class="kd down">-2</span><svg width="150" height="38" viewBox="0 0 150 38" aria-label="Verlauf"><polyline points="0.0,4.0 50.0,16.0 100.0,22.0 150.0,34.0" fill="none" stroke="#E3D084" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div><button class="open">Liste öffnen →</button><aside class="drawer"><button class="close" aria-label="Schließen">×</button><h2>Auswertung</h2><div class="prog" aria-live="polite"></div><div class="pbar"><i></i></div><ul class="items"><li><button type="button" class="task" aria-pressed="false"><span>Stichprobe der offenen Vorgänge ansehen</span></button></li><li><button type="button" class="task" aria-pressed="false"><span>Rückfragen nach Ursache gruppieren</span></button></li></ul></aside></section><section class="tile"><div class="bg"></div><div class="scrim"></div><div class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M17 4a4 4 0 010 7"/></svg>Übergabe</div><div class="body"><div class="kick"></div><h1>Übergabe</h1><div class="sub">Entscheidungen und Zuständigkeiten dokumentieren.</div><div class="kpis"></div></div><button class="open">Liste öffnen →</button><aside class="drawer"><button class="close" aria-label="Schließen">×</button><h2>Übergabe</h2><div class="prog" aria-live="polite"></div><div class="pbar"><i></i></div><ul class="items"><li><button type="button" class="task" aria-pressed="false"><span>Verantwortliche Rollen festhalten</span></button></li><li><button type="button" class="task" aria-pressed="false"><span>Termin für die nächste Prüfung eintragen</span></button></li></ul></aside></section></main><nav class="dock" aria-label="Dashboard-Kacheln"><button class="dk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg>Start<span class="badge"></span></button><button class="dk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16l4-5 4 3 5-8"/></svg>Auswertung<span class="badge"></span></button><button class="dk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M17 4a4 4 0 010 7"/></svg>Übergabe<span class="badge"></span></button></nav></div><div class="hint">Pfeiltasten wechseln die Kachel. Enter öffnet die Aufgaben.</div><script>(()=>{
+const tiles=[...document.querySelectorAll('.tile')],dks=[...document.querySelectorAll('.dk')],st=document.querySelector('.stage');
+const KEY='papercut:dashboard:'+location.pathname+':'+document.title;let saved={},i=0;
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const H=location.hash,STATIC=/static/.test(H);
+const fit=()=>st.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));
+function show(n){
+  i=(n+tiles.length)%tiles.length;
+  tiles.forEach((t,k)=>{t.classList.toggle('on',k===i);t.classList.toggle('before',k<i);if(k!==i)t.classList.remove('open')});
+  dks.forEach((d,k)=>d.classList.toggle('on',k===i));
+  if(!STATIC)history.replaceState(null,'','#'+(i+1));
+}
+function prog(t,k){
+  const lis=[...t.querySelectorAll('.items li')],d=lis.filter(l=>l.classList.contains('done')).length;
+  const p=t.querySelector('.prog');if(p)p.textContent=d+' von '+lis.length+' erledigt';
+  const b=t.querySelector('.pbar i');if(b)b.style.width=(lis.length?d/lis.length*100:0)+'%';
+  const bd=dks[k].querySelector('.badge');if(bd){const o=lis.length-d;bd.textContent=o;bd.style.display=o?'':'none'}
+}
+tiles.forEach((t,k)=>{
+  t.querySelectorAll('.items li').forEach((li,j)=>{
+    if(saved[k+'-'+j])li.classList.add('done');
+    const task=li.querySelector('.task');
+    const mark=()=>task.setAttribute('aria-pressed',String(li.classList.contains('done'))); mark();
+    task.onclick=()=>{li.classList.toggle('done');saved[k+'-'+j]=li.classList.contains('done');mark();
+      try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}prog(t,k)};
+  });
+  prog(t,k);
+  t.querySelector('.open').onclick=()=>t.classList.toggle('open');
+  t.querySelector('.close').onclick=()=>t.classList.remove('open');
+});
+dks.forEach((d,k)=>d.onclick=()=>show(k));
+addEventListener('keydown',e=>{
+  if(e.defaultPrevented || (e.key==='Enter' && e.target.closest?.('button,a,input,select,textarea')))return;
+  if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1);
+  else if(e.key==='Escape')tiles[i].classList.remove('open');
+  else if(e.key==='Enter')tiles[i].classList.toggle('open');
+  else if(/^[1-9]$/.test(e.key)&&+e.key<=tiles.length)show(+e.key-1);
+});
+const tm=document.getElementById('time'),dt=document.getElementById('date');
+const clock=()=>{const n=new Date();tm.textContent=n.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+  dt.textContent=n.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})};
+clock();setInterval(clock,30000);
+addEventListener('mousemove',e=>{
+  st.style.setProperty('--px',((e.clientX/innerWidth-.5)*-26)+'px');
+  st.style.setProperty('--py',((e.clientY/innerHeight-.5)*-14)+'px');
+});
+addEventListener('resize',fit);fit();
+document.body.classList.add('boot');
+show(Math.max(0,(parseInt(H.slice(1))||1)-1));
+if(/open/.test(H))tiles[i].classList.add('open');
+setTimeout(()=>document.body.classList.remove('boot'),80);
+})();
+</script></body></html>
