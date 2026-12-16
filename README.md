@@ -2,6 +2,8 @@
 
 Papercut erzeugt interaktive Präsentationen und Dashboards aus JSON. Ein eigener Browser-Generator rendert Papierschnitt-Landschaften nach Seed, Farbwelt und Format. Die Ausgaben sind eigenständige HTML-Dateien.
 
+[Präsentation öffnen](https://callmeludii.github.io/papercut-toolkit/beispiele/praesentation.html) · [Dashboard öffnen](https://callmeludii.github.io/papercut-toolkit/beispiele/dashboard.html) · [Generator öffnen](https://callmeludii.github.io/papercut-toolkit/papercut-generator/papercut-generator.html)
+
 ## Einblick in die Demos
 
 | Interaktive Präsentation | Dashboard | Landschaftsgenerator |
@@ -22,23 +24,45 @@ Ich habe aus Vorlagen für Präsentation und Dashboard ein gemeinsam nutzbares T
 
 Die Präsentation und das Dashboard verwenden erfundene Werte.
 
-## Lokal bauen
+## Vom Beispiel zur eigenen Datei
 
-Voraussetzung ist Node.js ab Version 20. Der Standard-Build benötigt keine npm-Abhängigkeiten und nutzt eine einfache CSS-Landschaft als Hintergrund.
+Voraussetzung ist Node.js ab Version 20. Führe die Befehle im Repo-Stamm aus. Der Standard-Build startet keinen Browserprozess und benötigt keine npm-Abhängigkeiten.
+
+```sh
+node papercut-ui/bauen-ui.js beispiele/praesentation.json ausgabe/pilot.html
+node papercut-ui/bauen-dash.js beispiele/dashboard.json ausgabe/dashboard.html
+```
+
+Öffne `ausgabe/pilot.html` und `ausgabe/dashboard.html` im Browser. Neben der Präsentation entsteht `ausgabe/pilot-sprechzettel.md`. Die HTML-Dateien können einzeln weitergegeben werden.
+
+Für eigene Inhalte kopiere die jeweilige [JSON-Vorlage](beispiele/). Ändere zuerst nur einen Titel, eine Quizantwort oder eine Aufgabe und baue dieselbe Datei erneut. Die [Anleitung zu Präsentation und Dashboard](papercut-ui/ANLEITUNG.md) erklärt die passenden Felder.
 
 ```sh
 npm run beispiele
 npm test
 ```
 
-Die HTML-Beispiele liegen anschließend in [beispiele](beispiele/). Für eigene Dateien kopiere eine der JSON-Vorlagen. Ein Build verwendet das Schema der Vorlage:
+Der erste Befehl erzeugt die gesamten mitgelieferten Beispiele neu. Die Tests prüfen unter anderem den Standard-Build, die Quiz-Eingaben und den Sprechzettel.
+
+## Eigene Eingabedateien bauen
 
 ```sh
 node papercut-ui/bauen-ui.js inhalt.json ausgabe/praesentation.html
 node papercut-ui/bauen-dash.js dashboard.json ausgabe/dashboard.html
 ```
 
-Die Präsentation erzeugt zusätzlich einen Sprechzettel als Markdown. Für gerenderte Papercut-Landschaften ergänze `--mit-bildern`. Die Präsentation kann mit `--pdf` zusätzlich eine PDF-Datei ausgeben. Diese Optionen setzen Chrome, Edge oder Chromium voraus. Für einen abweichenden Browserpfad steht `PAPERCUT_BROWSER` bereit.
+## PDF und PNG exportieren
+
+Mit Chrome, Edge oder Chromium kannst du auch aus der Kommandozeile exportieren:
+
+```sh
+node papercut-ui/bauen-ui.js beispiele/praesentation.json ausgabe/pilot.html --pdf
+node papercut-generator/erstellen.js ausgabe/folie.png format=folie seed=5 theme=morgen
+```
+
+Der Beispiel-Export wurde lokal mit fünf PDF-Seiten und einem gültigen PNG in 1920 × 1080 Pixeln geprüft. Die PDF-Datei bildet den Folienstand zum Weitergeben ab. Quiz und Sprechzettelsteuerung kannst du weiterhin in der interaktiven HTML-Datei nutzen.
+
+Für gerenderte Papercut-Landschaften in den HTML-Dateien ergänze `--mit-bildern`. Für einen abweichenden Browserpfad steht `PAPERCUT_BROWSER` bereit. Falls der CLI-Browser auf deinem Rechner fehlt, kannst du den Standard-Build weiterhin nutzen. Den PNG-Export gibt es auch direkt in der [Generator-Demo](https://callmeludii.github.io/papercut-toolkit/papercut-generator/papercut-generator.html) auslösen.
 
 ## Als Agenten-Skill verwenden
 
