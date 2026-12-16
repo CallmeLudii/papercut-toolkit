@@ -2,6 +2,16 @@
 
 Papercut erzeugt interaktive Präsentationen und Dashboards aus JSON. Ein eigener Browser-Generator rendert Papierschnitt-Landschaften nach Seed, Farbwelt und Format. Die Ausgaben sind eigenständige HTML-Dateien.
 
+## Einblick in die Demos
+
+| Interaktive Präsentation | Dashboard | Landschaftsgenerator |
+| --- | --- | --- |
+| [![Quizfolie mit markierter Antwort und Erläuterung](bilder/papercut-praesentation.jpg)](https://callmeludii.github.io/papercut-toolkit/beispiele/praesentation.html) | [![Dashboard für einen fiktiven Pilot mit abhakbarer Aufgabenliste](bilder/papercut-dashboard.jpg)](https://callmeludii.github.io/papercut-toolkit/beispiele/dashboard.html) | [![Generator mit Landschaftsvorschau, Seed und Formatauswahl](bilder/papercut-generator.jpg)](https://callmeludii.github.io/papercut-toolkit/papercut-generator/papercut-generator.html) |
+
+## Mein Beitrag
+
+Ich habe aus Vorlagen für Präsentation und Dashboard ein gemeinsam nutzbares Toolkit aufgebaut. Der Generator erstellt wiederholbare Landschaften anhand eines Seeds. Der Agenten-Skill beschreibt, wie aus strukturierten Eingaben daraus bedienbare Beispiele entstehen. Die öffentliche Fassung enthält fiktive Inhalte und vier automatisierte Tests.
+
 ## Direkt ausprobieren
 
 | Beispiel | Was du ausprobieren kannst |
